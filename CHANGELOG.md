@@ -3,6 +3,9 @@
 Every release has a semantic version and a dance (or Strictly word) as its name.
 The version is shown in the game header and footer, so you can quote it in bug reports.
 
+## v3.4.0 "Olé" (2026-11-08)
+- Spanish (🇪🇸 Español) and French (🇫🇷 Français) join English and Welsh in the flag menu. The game screens are translated; couples' facts and presenter and judge comments stay in English.
+
 ## v3.3.2 "Abi" (2026-11-05)
 - Abi Clarke's cartoon matches her photo: long wavy dark-brown hair, olive-green top and hoop earrings.
 

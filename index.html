@@ -510,12 +510,14 @@ ol.rules li{margin:8px 0 8px 22px;font-size:18px;font-weight:600}
 
 <script src="data/series2026.js"></script>
 <script src="i18n/cy.js"></script>
+<script src="i18n/es.js"></script>
+<script src="i18n/fr.js"></script>
 <script>
 (()=>{
 'use strict';
 /* =============== constants & state =============== */
 const KEY='strictly-v2';
-const VERSION='3.3.2',RELEASE='Abi';
+const VERSION='3.4.0',RELEASE='Olé';
 /* Cookieless analytics (optional). Paste your provider's script URL + attributes here; nothing loads while src is empty.
    Works with Plausible, Umami, Simple Analytics, GoatCounter, etc. See README "Analytics". */
 const ANALYTICS={src:'',attrs:{}};   // bump on every release; release names are dances or Strictly words (see CHANGELOG.md)
@@ -563,7 +565,7 @@ function newPlayer(){const p=mkPlayer(S.players.length);p.av=freeEmoji(EMOJI[EMO
 (function dedupeEmoji(){const seen=new Set();let ch=false;S.players.forEach(p=>{if(seen.has(p.av)){p.av=freeEmoji(p.av,p.id);ch=true}seen.add(p.av)});if(ch)save()})();
 /* UI translations (game text only; couples' data and presenter/judge comments stay in English).
    English text is the key; other languages live in i18n/<code>.js as window.I18N_<CODE>. */
-const LANGS=[{code:'en',flag:'🇬🇧',name:'English'},{code:'cy',flag:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',name:'Cymraeg'}];
+const LANGS=[{code:'en',flag:'🇬🇧',name:'English'},{code:'cy',flag:'🏴󠁧󠁢󠁷󠁬󠁳󠁿',name:'Cymraeg'},{code:'es',flag:'🇪🇸',name:'Español'},{code:'fr',flag:'🇫🇷',name:'Français'}];
 const tr=(k,v)=>{const d=S.lang&&S.lang!=='en'?window['I18N_'+S.lang.toUpperCase()]:null;let x=(d&&d[k])||k;
   if(v)x=x.replace(/\{(\w+)\}/g,(m,n)=>v[n]!==undefined?v[n]:m);return x};
 const plural=(n,one,many)=>tr(n===1?one:many,{n});

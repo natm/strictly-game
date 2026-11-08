@@ -868,3 +868,27 @@ test('presenters sometimes comment on costumes and timing', async () => {
   assert.ok(lines.some(t => /costume|outfit|sequin|feathers/i.test(t)), 'costume comments');
   assert.ok(lines.some(t => /timing|beat/i.test(t)), 'timing comments');
 });
+
+test('every language has every UI key, with placeholders intact', async () => {
+  const fs = require('node:fs'), vm = require('node:vm');
+  const load = f => { const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.resolve(__dirname, '..', 'i18n', f), 'utf8'), ctx); return Object.values(ctx.window)[0]; };
+  const cy = load('cy.js'), keys = Object.keys(cy);
+  for (const f of ['es.js', 'fr.js']) {
+    const d = load(f);
+    const missing = keys.filter(k => !(k in d));
+    assert.deepEqual(missing, [], `${f} is missing keys`);
+    for (const k of keys) for (const ph of (k.match(/\{\w+\}/g) || [])) assert.ok(d[k].includes(ph), `${f}: "${k}" lost ${ph}`);
+  }
+});
+
+test('Spanish and French in the flag menu', async () => {
+  const page = await open({ width: 390, height: 844 });
+  for (const [code, re] of [['es', /semana 7/i], ['fr', /semaine 7/i]]) {
+    await page.click('[data-act=langmenu]'); await page.click(`[data-act=setlang][data-l=${code}]`);
+    assert.match(await page.textContent('[data-act=newweek]'), re);
+    assert.equal(await page.evaluate(() => document.documentElement.lang), code);
+    const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    assert.ok(sw <= iw, `no sideways scroll in ${code}`);
+  }
+  assert.deepEqual(page.errors, []);
+});
